@@ -51,10 +51,10 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   // K9: the nodert host-engine runtime can't be flattened into the bundle
-  // (workers + a node-lib blob loaded at runtime). Copy the vendored worker
-  // trees next to dist so nodert-engine.ts resolves dist/vendor/{nodert,kernel}.
-  onSuccess: "node scripts/copy-vendor-dist.mjs && node scripts/patch-terminal-worker.mjs",
-  // The vendored .mjs runtime + the terminal's UI deps (codemirror/lucide) are
+  // (workers + a node-lib blob loaded at runtime). Copy the package's worker
+  // trees next to dist so node-engine.ts resolves dist/vendor/{runners,kernel}.
+  onSuccess: "node scripts/stage-nano.mjs --dist && node scripts/patch-terminal-worker.mjs",
+  // The NanoVM runtime (@userland-run/nano) + the terminal's UI deps (codemirror/lucide) are
   // bundled in; nothing is left external.
   noExternal: [/.*/],
   esbuildOptions(options) {
@@ -62,7 +62,7 @@ export default defineConfig({
     // them at the SDK's own vendored NanoVM and its public entry.
     options.alias = {
       ...(options.alias ?? {}),
-      "@container/nanovm.mjs": path.resolve(here, "src/vendor/nanovm.mjs"),
+      "@container/nanovm.mjs": path.resolve(here, "src/runtime/nanovm.mjs"),
       "@sdk/agent": path.resolve(here, "src/agent/index.ts"),
       "@sdk/folder": path.resolve(here, "src/folder/index.ts"),
       "@sdk": path.resolve(here, "src/index.ts"),

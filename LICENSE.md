@@ -40,7 +40,7 @@ for terms.
 
 ## Bundled third-party components
 
-This package vendors the NanoVM runtime and, when built, redistributes the
+This package bundles the NanoVM runtime (`@userland-run/nano`) and, when built, redistributes the
 NanoVM WebAssembly artifact, which embeds further third-party software. Those
 terms govern those files; see [`NOTICE`](./NOTICE).
 

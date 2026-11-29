@@ -7,7 +7,7 @@
  * loader (`boa.mjs`). The engine drives the VM through a {@link ScriptVmDriver}:
  * synchronous filesystem (MemFS needs no VM step) + asynchronous command exec.
  */
-import { BoaRuntime, ScriptError, type BoaEngine } from "../vendor/boa.mjs";
+import { BoaRuntime, ScriptError, type BoaEngine } from "../runtime/boa.mjs";
 import type { BinarySource, DirEntry, ScriptEngine, ScriptEngineOptions } from "../types";
 
 export { ScriptError };

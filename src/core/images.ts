@@ -3,7 +3,7 @@
 // Part of the userland.run SDK; dual-licensed - see LICENSE.md.
 
 import type { BinarySource, ImageConfig } from "../types";
-import type { CreateOptions } from "../vendor/nanovm.mjs";
+import type { CreateOptions } from "../runtime/nanovm.mjs";
 
 export interface ResolvedImage {
   createOpts: CreateOptions;

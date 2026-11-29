@@ -1,7 +1,6 @@
 /**
- * Hand-written type declarations for the vendored NanoVM browser runtime
- * (`nanovm.mjs` + `memfs.mjs`), snapshotted from
- * github.com/userland-run/nano @ v0.1.0 (`container/`).
+ * The SDK's type declarations for the NanoVM runtime it uses from the
+ * @userland-run/nano package (src/runtime/nanovm.mjs re-exports it).
  *
  * Only the surface the SDK relies on is typed, plus the interactive-stdin
  * methods and the `_memfs` accessor used by the Vfs for byte-level reads.

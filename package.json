@@ -1,7 +1,7 @@
 {
   "name": "@userland-run/nano-sdk",
   "version": "0.3.1",
-  "description": "TypeScript SDK for NanoVM — run real Linux binaries in the browser across four runners: a RISC-V VM (BusyBox, Node.js ELFs), Node on the host JS engine (nodert), WASI wasm apps, and a sandboxed Boa JS engine.",
+  "description": "TypeScript SDK for NanoVM \u2014 run real Linux binaries in the browser across four runners: a RISC-V VM (BusyBox, Node.js ELFs), Node on the host JS engine (nodert), WASI wasm apps, and a sandboxed Boa JS engine.",
   "type": "module",
   "license": "MPL-2.0 OR LicenseRef-UEL",
   "author": "Dietmar Rietsch / And The Next GmbH",
@@ -51,8 +51,7 @@
     "./service-worker": "./static/nano-sw.js"
   },
   "scripts": {
-    "check:vendor": "node scripts/check-vendor.mjs",
-    "prebuild": "node scripts/check-vendor.mjs",
+    "prebuild": "node scripts/stage-nano.mjs",
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run build",
@@ -64,7 +63,8 @@
     "test:e2e": "playwright test",
     "test:e2e:fast": "playwright test --grep-invert @heavy",
     "test:e2e:node": "playwright test --grep @heavy",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "stage:nano": "node scripts/stage-nano.mjs"
   },
   "devDependencies": {
     "@codemirror/lang-css": "^6.3.1",
@@ -84,5 +84,8 @@
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
     "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "@userland-run/nano": "https://github.com/userland-run/nano/releases/download/v0.4.0/userland-run-nano-0.4.0.tgz"
   }
 }

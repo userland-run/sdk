@@ -7,7 +7,7 @@
 // wiring. Booting the VM needs cross-origin isolation, so Nano is exercised off
 // its prototype with a real Kernel + a Map-backed fs (which is both the
 // InstallTarget and the reader). The wasm module comes from the sibling nano
-// fixture; the test skips if that checkout is absent (as check-vendor does).
+// fixture; the test skips if that checkout is absent.
 //
 // Run after `npm run build`:  node --test test/wasm-service.test.mjs
 

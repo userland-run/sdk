@@ -5,8 +5,9 @@ A typed TypeScript SDK over [NanoVM](https://github.com/userland-run/nano): run 
 kernel and virtual filesystem. Drive it from code, wire up your own terminal UI, or serve in-VM
 HTTP apps to a preview iframe.
 
-ESM only, fully typed, no runtime dependencies. The NanoVM runtime is vendored, so the package is
-self-contained.
+ESM only, fully typed. The NanoVM runtime comes from
+[`@userland-run/nano`](https://github.com/userland-run/nano) and is bundled into `dist`, so the published
+package is self-contained.
 
 > **Full documentation: <https://userland.run/docs/>**
 
@@ -83,7 +84,8 @@ nano.resolveNodeEngine(["node_modules/.bin/jest"]); // "vm"
 - `"vm"` (default) runs the RISC-V node ELF. It is the most faithful option and supports native addons.
 - `"host"` runs on nodert. It rejects with `ERR_NODE_HOST_UNSUPPORTED` when a program needs something
   nodert can't provide, and with `ERR_NODE_HOST_RUNTIME_UNAVAILABLE` when the runtime can't load. The
-  runtime is a vendored worker tree loaded from `dist/vendor/runners/node` or the site root
+  runtime is the node runner from `@userland-run/nano`, staged next to the build
+  (`dist/vendor/runners/node`, by `scripts/stage-nano.mjs`) or served at the site root
   `/vendor/runners/node`, and loading it needs a CSP that allows `'unsafe-eval'`.
 - `"auto"` tries nodert and falls back to the VM on either of those errors.
 
@@ -454,7 +456,7 @@ npm run test:e2e                                   # Playwright, real cross-orig
 
 | Repo | What it is |
 | ---- | ---------- |
-| [nano](https://github.com/userland-run/nano) | The multi-runner platform (RV64GC emulator + node/wasm/boa) this SDK vendors |
+| [nano](https://github.com/userland-run/nano) | The multi-runner platform (RV64GC emulator + node/wasm/boa) this SDK is built on (`@userland-run/nano`) |
 | **[sdk](https://github.com/userland-run/sdk)** | `@userland-run/nano-sdk`: **this repo** |
 | [terminal](https://github.com/userland-run/terminal) | `<nano-terminal>`, re-exported at `@userland-run/nano-sdk/terminal` |
 | [catalog](https://github.com/userland-run/catalog) | Signed app marketplace the SDK installs from |
@@ -463,5 +465,5 @@ npm run test:e2e                                   # Playwright, real cross-orig
 ## License
 
 `MPL-2.0 OR LicenseRef-UEL`. You can use the SDK under the **Mozilla Public License 2.0** or under the
-commercial **Userland Enterprise License** from And The Next GmbH. The vendored NanoVM runtime is
+commercial **Userland Enterprise License** from And The Next GmbH. The bundled NanoVM runtime is
 licensed `AGPL-3.0 OR UEL`. See [LICENSE.md](./LICENSE.md) and [NOTICE](./NOTICE).

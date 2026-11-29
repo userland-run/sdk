@@ -3,7 +3,7 @@
 // Part of the userland.run SDK; dual-licensed - see LICENSE.md.
 
 import type { ExecOptions } from "../types";
-import type { RuntimeRunOptions } from "../vendor/nanovm.mjs";
+import type { RuntimeRunOptions } from "../runtime/nanovm.mjs";
 
 /**
  * Instruction budget for Node runs (cold boot and warm restore). V8 startup
