@@ -5,8 +5,10 @@
 import { defineConfig } from "tsup";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const nanoPkg = path.dirname(createRequire(import.meta.url).resolve("@userland-run/nano/package.json"));
 
 export default defineConfig({
   entry: {
@@ -28,6 +30,11 @@ export default defineConfig({
     // onSuccess step rewrites terminal.js's `.ts` reference to `.js`. Without
     // this, a webpack/Next consumer can't resolve "./local-worker.ts".
     "local-worker": "../terminal/src/assistant/local-worker.ts",
+    // NanoVM runs forked processes in Workers (parallel processes, nano >= 0.8):
+    // the bundled runtime spawns `new Worker(new URL("./vm-worker.mjs", import.meta.url))`.
+    // Emit that worker next to the bundles that reference it; the onSuccess
+    // step names it dist/vm-worker.mjs and points dist/worker/worker.js at it.
+    "vm-worker": path.join(nanoPkg, "runners/riscv/host/vm-worker.mjs"),
   },
   format: ["esm"],
   target: "es2022",
@@ -53,7 +60,7 @@ export default defineConfig({
   // K9: the nodert host-engine runtime can't be flattened into the bundle
   // (workers + a node-lib blob loaded at runtime). Copy the package's worker
   // trees next to dist so node-engine.ts resolves dist/vendor/{runners,kernel}.
-  onSuccess: "node scripts/stage-nano.mjs --dist && node scripts/patch-terminal-worker.mjs",
+  onSuccess: "node scripts/stage-nano.mjs --dist && node scripts/patch-terminal-worker.mjs && node scripts/place-vm-worker.mjs",
   // The NanoVM runtime (@userland-run/nano) + the terminal's UI deps (codemirror/lucide) are
   // bundled in; nothing is left external.
   noExternal: [/.*/],
