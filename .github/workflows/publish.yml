@@ -24,7 +24,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      NANO_RELEASE: ${{ vars.NANO_RELEASE || 'latest' }}
+      NANO_RELEASE: ${{ vars.NANO_RELEASE || '' }}
       NANO_WASM: ${{ github.workspace }}/sdk/.nano-runtime/nano.busybox.wasm
       NANO_BOA: ${{ github.workspace }}/sdk/.nano-runtime/boa.wasm
     defaults:
@@ -70,13 +70,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .nano-runtime
-          if [ "$NANO_RELEASE" = "latest" ]; then
-            gh release download --repo userland-run/nano \
-              --pattern 'nano.busybox.wasm' --pattern 'boa.wasm' --dir .nano-runtime
-          else
-            gh release download "$NANO_RELEASE" --repo userland-run/nano \
-              --pattern 'nano.busybox.wasm' --pattern 'boa.wasm' --dir .nano-runtime
-          fi
+          tag="${NANO_RELEASE:-v$(node -p 'require("@userland-run/nano/package.json").version')}"
+          gh release download "$tag" --repo userland-run/nano \
+            --pattern 'nano.busybox.wasm' --pattern 'boa.wasm' --dir .nano-runtime
 
       - name: Test
         run: node --test test/*.test.mjs

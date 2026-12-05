@@ -4,7 +4,7 @@
 
 /** Public types for @userland-run/nano-sdk. */
 
-import type { VMSnapshot } from "./vendor/nanovm.mjs";
+import type { VMSnapshot } from "./runtime/nanovm.mjs";
 
 export type { VMSnapshot };
 

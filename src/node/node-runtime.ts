@@ -5,7 +5,7 @@
 import type { ExecResult, NodeRunOptions } from "../types";
 import type { Nano } from "../core/nano";
 import { NODE_DEFAULT_MAX_STEPS } from "../core/exec-opts";
-import type { RestoreOptions, VMSnapshot } from "../vendor/nanovm.mjs";
+import type { RestoreOptions, VMSnapshot } from "../runtime/nanovm.mjs";
 
 /**
  * Snapshot-based fast path for repeated Node execution. `warmup()` boots V8 once

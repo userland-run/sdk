@@ -2,7 +2,7 @@
 // Copyright (C) 2026 And The Next GmbH - https://userland.run
 // Part of the userland.run SDK; dual-licensed - see LICENSE.md.
 
-import type { NanoVM, DirEntry } from "../vendor/nanovm.mjs";
+import type { NanoVM, DirEntry } from "../runtime/nanovm.mjs";
 
 /** Single-quote-escape a path for safe interpolation into a sh command (§7.3). */
 function q(path: string): string {

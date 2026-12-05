@@ -1,6 +1,6 @@
 /**
- * Hand-written type declarations for the vendored Boa scripting loader
- * (`boa.mjs`), snapshotted from github.com/userland-run/nano (`container/`).
+ * The SDK's type declarations for the Boa scripting loader it uses from
+ * @userland-run/nano/boa (src/runtime/boa.mjs re-exports it).
  *
  * Only the surface the SDK relies on is typed.
  */

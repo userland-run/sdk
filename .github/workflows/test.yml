@@ -36,8 +36,9 @@ jobs:
   sdk-unit:
     runs-on: ubuntu-latest
     env:
-      # Override with the repo/org variable NANO_RELEASE to pin a nano tag.
-      NANO_RELEASE: ${{ vars.NANO_RELEASE || 'latest' }}
+      # The nano release matching the @userland-run/nano dependency (its host and
+      # nano.wasm speak one ABI); the repo/org variable NANO_RELEASE overrides it.
+      NANO_RELEASE: ${{ vars.NANO_RELEASE || '' }}
       NANO_WASM: ${{ github.workspace }}/sdk/.nano-runtime/nano.busybox.wasm
       NANO_BOA: ${{ github.workspace }}/sdk/.nano-runtime/boa.wasm
     defaults:
@@ -76,15 +77,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .nano-runtime
-          if [ "$NANO_RELEASE" = "latest" ]; then
-            gh release download --repo userland-run/nano \
-              --pattern 'nano.busybox.wasm' --pattern 'boa.wasm' \
-              --dir .nano-runtime
-          else
-            gh release download "$NANO_RELEASE" --repo userland-run/nano \
-              --pattern 'nano.busybox.wasm' --pattern 'boa.wasm' \
-              --dir .nano-runtime
-          fi
+          tag="${NANO_RELEASE:-v$(node -p 'require("@userland-run/nano/package.json").version')}"
+          gh release download "$tag" --repo userland-run/nano \
+            --pattern 'nano.busybox.wasm' --pattern 'boa.wasm' --dir .nano-runtime
           ls -lh .nano-runtime
 
       - name: Run suite + emit results

@@ -2,8 +2,8 @@
 // Copyright (C) 2026 And The Next GmbH - https://userland.run
 // Part of the userland.run SDK; dual-licensed - see LICENSE.md.
 
-import { NanoVM } from "../vendor/nanovm.mjs";
-import type { BoaRuntime } from "../vendor/boa.mjs";
+import { NanoVM } from "../runtime/nanovm.mjs";
+import type { BoaRuntime } from "../runtime/boa.mjs";
 import type {
   BinarySource,
   ConnectionInjector,

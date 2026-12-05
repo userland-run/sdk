@@ -16,7 +16,7 @@
 import type { Req, Res } from "./protocol";
 import { createNano, type Nano } from "../core/nano";
 import { NodeRuntime } from "../node/node-runtime";
-import { deserializeSnapshot } from "../vendor/nanovm.mjs";
+import { deserializeSnapshot } from "../runtime/nanovm.mjs";
 import type { ScriptEngine, ScriptEngineOptions } from "../types";
 
 /** gunzip a prebuilt snapshot artifact (works in browser workers + Node 18+). */
