@@ -155,6 +155,10 @@ export interface SignedIndex {
   generation: number;
   nano_min_version: string;
   apps: Record<string, string>; // "name@version" -> manifest sha256 (a cas blob)
+  /** "name@version" -> the `@userland-run/nano-cas` version holding the app's
+   *  manifest and chunks (`"0.0.12"`, `"1.0.13"`, …). Present from the first delta
+   *  generation on; absent ⇒ every blob is in the index's own version. */
+  locations?: Record<string, string>;
   /** Per-app tier/kind/abi, denormalized from the manifests (mirrors `categories`)
    *  so clients group apps by runner without N manifest fetches. Absent for legacy
    *  indexes ⇒ treat every app as the "riscv" tier (elf-app). */
