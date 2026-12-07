@@ -133,12 +133,23 @@ export async function resolveManifest(ctx: InstallContext, ref: string, index?: 
   const manifestSha = idx.apps[key];
   if (!manifestSha) throw new Error(`catalog: app not found: ${key}`);
 
+  // Delta generations: the signed index says which nano-cas version holds the
+  // app (its manifest and chunks). An index without `locations` keeps every
+  // blob in its own version.
+  let at: string | undefined;
+  if (idx.locations) {
+    at = idx.locations[key];
+    if (at === undefined) throw new Error(`catalog: the index has no location for ${key}`);
+    ctx.cdn.locate([manifestSha], at);
+  }
+
   const bytes = await ctx.cdn.fetchBytes(await ctx.cdn.casUrl(manifestSha));
   if ((await sha256Hex(bytes)) !== manifestSha)
     throw new Error(`catalog: manifest hash mismatch for ${key}`);
   const manifest = JSON.parse(new TextDecoder().decode(bytes)) as Manifest;
   const v = await verifySigned(manifest as unknown as Record<string, unknown>, ctx.key);
   if (!v.ok) throw new Error(`catalog: manifest signature invalid for ${key} (${v.reason})`);
+  if (at !== undefined) ctx.cdn.locate(manifest.files.flatMap((f) => f.chunks), at);
   return manifest;
 }
 
