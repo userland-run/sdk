@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Override with the repo/org variable NANO_RELEASE to pin a nano tag.
-      NANO_RELEASE: ${{ vars.NANO_RELEASE || 'latest' }}
+      NANO_RELEASE: ${{ vars.NANO_RELEASE || 'v0.3.0' }}  # 0.3.x vendors nano 0.3.0's host; newer releases speak another wasm ABI
       NANO_WASM: ${{ github.workspace }}/sdk/.nano-runtime/nano.busybox.wasm
       NANO_BOA: ${{ github.workspace }}/sdk/.nano-runtime/boa.wasm
     defaults:
